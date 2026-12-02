@@ -8,6 +8,12 @@ This change log follows the format documented in [Keep a CHANGELOG].
 [semantic versioning]: http://semver.org/
 [keep a changelog]: http://keepachangelog.com/
 
+## v0.13.0 - Unreleased
+
+### Added
+
+- Added initial Sophia Light version.
+
 ## v0.12.0 - 2026-08-06
 
 - Added MDX support.

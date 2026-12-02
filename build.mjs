@@ -46,7 +46,7 @@ async function generateTheme(theme, base, languages) {
   const obj = {
     name: theme.name,
     type: theme.type,
-    colors: base,
+    colors: theme.colors ?? (theme.type === "dark" ? base : {}),
     semanticHighlighting: true,
     tokenColors: [],
     semanticTokenColors: {},

@@ -1,0 +1,188 @@
+# Light Sophia theme.
+#
+# This palette follows the semantic layers of Sophia Dark. Against a light
+# background, declarations use deeper inks and punctuation uses softer tints.
+#
+# ## Concepts
+#
+# Few important concepts to understand when looking at the theme:
+#
+# - TODO: Describe layers and sub-layers, and their semantics documentation.
+# - TODO: Describe tokens and their relationship to sub-layers.
+# - TODO: Describe spectrum and spectrum ranges.
+# - TODO: Define semantics.
+#
+# ## Colors
+#
+# Entity colors are picked based on the semantic meaning, importance and also
+# relationship to other entities. Each layer occupies a certain color range of
+# the spectrum, that conveys it. Sub-layers are also arranged semantically, so
+# on the edges of a layer's spectrum they are closer to the adjacent layers when
+# they are semantically close to them.
+#
+# ### Hue
+#
+# To make it easier, the seven colors of the rainbow are picked to define these
+# ranges:
+#
+# - Red: Memory layer.
+# - Orange: WIP (TODO: Right now it's comments, but better to rearrange it)
+# - Yellow: Macros.
+# - Green: Types (TODO: Maybe rearrange it between runtime and data or comments).
+# - Blue: WIP (TODO: Right now it's data, but better to rearrange it)
+# - Indigo: Runtime (TODO: Looks good, but consider making them closer to types).
+# - Violet: WIP (TODO: Currently not used)
+#
+# ### Lightness and Saturation
+#
+# On a spectrum range, sub-layer colors' lightness and saturation also used to
+# convey semantics deeper.
+#
+# #### Lightness
+#
+# Lightness is used to make certain sub-layers more dimmed, i.e., punctuation,
+# or more prominent, i.e., declarations.
+#
+# To make it less distracting, most sub-layers generally are on the same
+# lightness level, and have three distinct levels of lightness:
+#
+# - Base: The default lightness for most of the sub-layers.
+# - Deep: The most prominent sub-layers, i.e., declarations.
+# - Dimmed: The lightest sub-layers, i.e., punctuation.
+#
+# Data text uses a deep blue ink so document files, i.e., Markdown, remain
+# easy to read for long stretches.
+#
+# Lightness also varies when used in combination with saturation, for more
+# details, see the [Saturation](#saturation) section below.
+#
+# #### Saturation
+#
+# Saturation is used to make certain sub-layers pop out more, i.e., to highlight
+# a declaration (e.g., `const *user* = ...`) over usage (e.g., `*user.name*`).
+#
+# Similar to lightness, to reduce distraction, most sub-layers are on the same
+# saturation level, and have three distinct levels of saturation:
+#
+# - Base: The default saturation for most of the sub-layers.
+# - Saturated: The most saturated sub-layers, i.e., declarations.
+# - Desaturated: The most desaturated sub-layers, i.e., punctuation.
+#
+# Saturated accents are used sparingly so they stand apart from ordinary code.
+
+slug: light
+name: Sophia Light
+type: light
+
+# Other workbench colors inherit VS Code's light defaults.
+colors:
+  editor.background: "#faf9fc"
+  editor.foreground: "#302a38"
+
+layers:
+  runtime:
+    # Base color. This is the default color for all layers. Colors can be more
+    # dimmed (detail) or more prominent (most of the other colors).
+    #
+    # Runtime base color is slightly dimmed to give more prominence to the
+    # declarations.
+    base: "#594f69"
+    control: "#9b2c87"
+    effect: "#76449b"
+    primitive: "#53627c"
+    # Runtime type is assigned keywords that define the entity type, i.e. var,
+    # function, class, etc.
+    type: "#60519a"
+    declare: "#30253f"
+    magic-declare: "#6231a6"
+    access: "#54515a"
+    namespace-access: "#55538f"
+    magic-access: "#705c80"
+    detail: "#776e80"
+
+  # TODO: Make it more
+  data:
+    base: "#485783"
+    control: "#3154ac"
+    effect: "#5a48a5"
+    declare: "#293c70"
+    property: "#505b79"
+    primitive: "#32648c"
+    text: "#283348"
+    detail: "#6d7386"
+    # Data-embedded content, i.e., Tera's embedded code blocks.
+    embed: "#703db3"
+
+  # Types layer represents the colors of both runtime types and annotation
+  # types.
+  #
+  # Distinct color layer for types allows to quickly identify them and
+  # distinguish from runtime code.
+  #
+  # There are five distinct kinds of types:
+  #
+  # - Runtime types: I.e., Rust's structs and enums, or TypeScript's enums and
+  #   classes. They are have distinct runtime representations and can be
+  #   distinguished from other data types. This is the default type layer,
+  #   albeit not common in dynamic languages like Python or JavaScript, where
+  #   runtime types (i.e., classes) often not perceived as such by the devs.
+  #
+  # - Annotation types: I.e., Python or most of TypeScript types. This is
+  #   the most common in dynamic languages. They are semantically close to
+  #   the comments layer.
+  #
+  # - Interface types: I.e., Rust's traits or C# interfaces. They are never used
+  #   at runtime, but provide a template for runtime types.
+  #
+  # - Generic types: I.e., TypeScript's or Rust's generic params. They are not
+  #   distinct types per se, but provide a placeholder for other types. They are
+  #   always belong to a parent type.
+  #
+  # - Literal types: I.e., TypeScript's string or number literals. They are
+  #   semantically close to the data layer.
+  types:
+    base: "#48634e"
+    control: "#16704c"
+    effect: "#006a50"
+    type: "#356d54"
+    primitive: "#216c71"
+    runtime-declare: "#075139"
+    # TODO: Get rid of shared `declare` and pick a distinct color for annotation.
+    declare: "#245732"
+    annotation-declare: "#245732"
+    interface-declare: "#285b22"
+    generic-declare: "#45611d"
+    generic-access: "#5a6a40"
+    access: "#496a51"
+    runtime-access: "#306953"
+    annotation-access: "#496a51"
+    interface-access: "#4b6947"
+    property: "#416a66"
+    detail: "#6b756c"
+
+  # TODO: Rearrange to the top (Roygbiv/1st)
+  memory:
+    base: "#995456"
+    control: "#ae393e"
+    effect: "#ac3055"
+
+  # TODO: Consider moving this layer to the bottom of spectrum (purple), to
+  # properly semantically position it among the other layers.
+  #
+  # TODO: After, rearrange to the bottom (roygbiV/7th)
+  macro:
+    base: "#6c623d"
+    control: "#706600"
+    effect: "#866600"
+    decorate: "#78682b"
+    declare: "#554612"
+    detail: "#78725e"
+
+  # TODO: Rearrange to the top (rOygbiv/2nd)
+  comments:
+    base: "#846346"
+    control: "#995413"
+    declare: "#694320"
+    # Doc comments content, i.e., `/// *doc content*` in Rust.
+    doc-content: "#704d2d"
+    detail: "#7d7066"

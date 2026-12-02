@@ -4,7 +4,7 @@
   "description": "Code semantics-focused theme",
   "publisher": "nocorp",
   "icon": "./icon.png",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "engines": {
     "vscode": "^1.88.0"
   },
@@ -21,6 +21,11 @@
         "label": "Sophia Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/sophia-dark-color-theme.json"
+      },
+      {
+        "label": "Sophia Light",
+        "uiTheme": "vs",
+        "path": "./themes/sophia-light-color-theme.json"
       }
     ]
   },

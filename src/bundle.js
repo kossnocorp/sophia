@@ -69,6 +69,80 @@ const bundle = {
           "detail": "#55514b"
         }
       }
+    },
+    {
+      "slug": "light",
+      "name": "Sophia Light",
+      "type": "light",
+      "colors": {
+        "editor.background": "#faf9fc",
+        "editor.foreground": "#302a38"
+      },
+      "layers": {
+        "runtime": {
+          "base": "#594f69",
+          "control": "#9b2c87",
+          "effect": "#76449b",
+          "primitive": "#53627c",
+          "type": "#60519a",
+          "declare": "#30253f",
+          "magic-declare": "#6231a6",
+          "access": "#54515a",
+          "namespace-access": "#55538f",
+          "magic-access": "#705c80",
+          "detail": "#776e80"
+        },
+        "data": {
+          "base": "#485783",
+          "control": "#3154ac",
+          "effect": "#5a48a5",
+          "declare": "#293c70",
+          "property": "#505b79",
+          "primitive": "#32648c",
+          "text": "#283348",
+          "detail": "#6d7386",
+          "embed": "#703db3"
+        },
+        "types": {
+          "base": "#48634e",
+          "control": "#16704c",
+          "effect": "#006a50",
+          "type": "#356d54",
+          "primitive": "#216c71",
+          "runtime-declare": "#075139",
+          "declare": "#245732",
+          "annotation-declare": "#245732",
+          "interface-declare": "#285b22",
+          "generic-declare": "#45611d",
+          "generic-access": "#5a6a40",
+          "access": "#496a51",
+          "runtime-access": "#306953",
+          "annotation-access": "#496a51",
+          "interface-access": "#4b6947",
+          "property": "#416a66",
+          "detail": "#6b756c"
+        },
+        "memory": {
+          "base": "#995456",
+          "control": "#ae393e",
+          "effect": "#ac3055"
+        },
+        "macro": {
+          "base": "#6c623d",
+          "control": "#706600",
+          "effect": "#866600",
+          "decorate": "#78682b",
+          "declare": "#554612",
+          "detail": "#78725e"
+        },
+        "comments": {
+          "base": "#846346",
+          "control": "#995413",
+          "declare": "#694320",
+          "doc-content": "#704d2d",
+          "detail": "#7d7066"
+        }
+      }
     }
   ],
   "base": {
