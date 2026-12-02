@@ -23,6 +23,7 @@ const bundle = {
           "control": "#668aff",
           "effect": "#958BFF",
           "declare": "#D9E1FF",
+          "access": "#c1c8e0",
           "property": "#bfc5e9",
           "primitive": "#94c0ef",
           "text": "#e8efff",
@@ -731,6 +732,53 @@ const bundle = {
           ],
           "detail": [
             "keyword.operator.recipe.end.just"
+          ]
+        }
+      }
+    },
+    {
+      "layers": {
+        "data": {
+          "control": [
+            "keyword.control.likec4",
+            {
+              "keyword": true
+            },
+            "storage.type.function.likec4"
+          ],
+          "declare": [
+            {
+              "type": [
+                "declaration"
+              ]
+            },
+            {
+              "interface": [
+                "declaration"
+              ]
+            }
+          ],
+          "access": [
+            {
+              "variable": [
+                "definition"
+              ]
+            }
+          ],
+          "property": [
+            {
+              "property": true
+            }
+          ],
+          "primitive": [
+            {
+              "enum": true
+            },
+            "constant.other.color.likec4",
+            "entity.name.type.enum.likec4"
+          ],
+          "detail": [
+            "keyword.symbol.likec4"
           ]
         }
       }

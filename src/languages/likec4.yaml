@@ -1,0 +1,39 @@
+# LikeC4
+
+layers:
+  data:
+    control:
+      # *specification* {
+      - keyword.control.likec4
+      # *color* resource #8aaa8e
+      - keyword: true
+      # workers.platform.dispatch *->* datasets.logs
+      - storage.type.function.likec4
+
+    declare:
+      # color *resource* #8aaa8e
+      - type:
+        - declaration
+      # view *proxyFocus* of workers.platform.proxy {
+      - interface:
+        - declaration
+
+    access:
+      - variable:
+        - definition
+
+    property:
+      # *border* dotted
+      - property: true
+
+    primitive:
+      # border *dotted*
+      - enum: true
+      # color logs *#7dc912*
+      - constant.other.color.likec4
+      # routing *ortho*
+      - entity.name.type.enum.likec4
+
+    detail:
+      # include workers.platform.api with *{*
+      - keyword.symbol.likec4

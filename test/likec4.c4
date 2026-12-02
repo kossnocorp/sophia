@@ -1,0 +1,316 @@
+specification {
+  color resource #8aaa8e
+  color provisioned #16a34a
+  color api #125dff
+  color dispatch #c026d3
+  color logs #7dc912
+  color proxy #eab308
+  color sandbox #78350f
+  color app #ff8c09
+
+  element product {
+    style {
+      border dotted
+      color muted
+      multiple true
+    }
+  }
+
+  element group {
+    style {
+      color muted
+      opacity 15%
+    }
+  }
+
+  element worker {
+    style {
+      shape rectangle
+    }
+  }
+
+  element durableObject {
+    style {
+      shape rectangle
+    }
+  }
+
+  element api {
+    style {
+      color resource
+      size small
+    }
+  }
+
+  element db {
+    style {
+      shape storage
+      color provisioned
+      size small
+    }
+  }
+
+  element queue {
+    style {
+      shape queue
+      color provisioned
+      size small
+    }
+  }
+
+  relationship api {
+    color red
+  }
+}
+
+model {
+  workers = product 'Workers' {
+    platform = group 'Platform' {
+      proxy = worker 'Proxy'
+      api = worker 'API'
+      dispatch = worker 'Dispatch'
+      tailWorker = worker 'Tail'
+    }
+
+    tenant = group 'Tenant' {
+      namespace = group 'Dispatch namespace' {
+        app = worker 'App Worker'
+      }
+
+      sandbox = worker 'Sandbox controller'
+    }
+  }
+
+  appResources = group 'App resources' {
+    appD1 = db 'D1'
+    appKv = db 'KV'
+    appR2 = db 'R2'
+  }
+
+  objects = product 'Durable Objects' {
+    usageCounter = durableObject 'UsageCounter'
+
+    cronScheduler = durableObject 'CronScheduler'
+
+    errorMonitor = durableObject 'ErrorAlertMonitor'
+
+    sandboxCounter = durableObject 'SandboxConcurrencyCounter'
+  }
+
+  gateway = api 'AI Gateway'
+  ai = api 'Workers AI'
+  browser = api 'Browser Run'
+  email = api 'Email Service'
+
+  kv = product 'KV' {
+    routing = db 'Routing KV'
+    isrKv = db 'ISR cache KV'
+    assetsKv = db 'Assets KV'
+  }
+
+  r2 = product 'R2' {
+    assetsR2 = db 'Assets R2'
+  }
+
+  queues = product 'Queues' {
+    usage = queue 'Usage queue'
+    cron = queue 'Cron queue'
+  }
+
+  datasets = product 'Workers Analytics Engine' {
+    requests = db 'Requests dataset'
+    logs = db 'Logs dataset'
+  }
+
+  pool = api 'Hyperdrive'
+  postgres = db 'PostgreSQL'
+
+  // Proxy bindings
+  workers.platform.proxy -> gateway 'AI' { style { color proxy } }
+  workers.platform.proxy -> browser 'BROWSER' { style { color proxy } }
+  workers.platform.proxy -> email 'SEND_EMAIL' { style { color proxy } }
+  workers.platform.proxy -> workers.platform.api 'API' { style { color proxy } }
+  workers.platform.proxy -> kv.routing 'ROUTING' { style { color proxy } }
+  workers.platform.proxy -> workers.tenant.namespace 'DISPATCH' { style { color proxy } }
+  workers.platform.proxy -> queues.usage 'USAGE_QUEUE' { style { color proxy } }
+  workers.platform.proxy -> datasets.requests 'ANALYTICS' { style { color proxy } }
+  // REST API with account token (remote dev & prerendering)
+  workers.platform.proxy -> appResources 'CF_API_TOKEN' { style { color proxy } }
+
+  // API bindings
+  workers.platform.api -> email 'EMAIL' { style { color api } }
+  workers.platform.api -> pool 'HYPERDRIVE' { style { color api } }
+  workers.platform.api -> kv.routing 'ROUTING' { style { color api } }
+  workers.platform.api -> kv.isrKv 'ISR_CACHE' { style { color api } }
+  workers.platform.api -> kv.assetsKv 'STATIC_ASSETS' { style { color api } }
+  workers.platform.api -> r2.assetsR2 'STATIC_ASSETS_R2' { style { color api } }
+  workers.platform.api -> workers.tenant.namespace 'DISPATCH' { style { color api } }
+  workers.platform.api -> queues.usage 'USAGE_EVENTS_QUEUE' { style { color api } }
+  workers.platform.api -> queues.cron 'CRON_FIRES_QUEUE' { style { color api } }
+  workers.platform.api -> objects.usageCounter 'USAGE_COUNTER' { style { color api } }
+  workers.platform.api -> objects.cronScheduler 'CRON_SCHEDULER' { style { color api } }
+  workers.platform.api -> objects.errorMonitor 'ERROR_ALERT_MONITOR' { style { color api } }
+  workers.platform.api -> objects.sandboxCounter 'SANDBOX_CONCURRENCY_COUNTER' { style { color api } }
+
+  // API REST calls
+  workers.platform.api -> workers.tenant 'deploys' { style { color api } }
+  workers.platform.api -> datasets.requests 'queries' { style { color api } }
+  workers.platform.api -> datasets.logs 'queries' { style { color api } }
+
+  // Dispatch bindings
+  workers.platform.dispatch -> kv.routing 'ROUTING' { style { color dispatch } }
+  workers.platform.dispatch -> kv.isrKv 'ISR_CACHE' { style { color dispatch } }
+  workers.platform.dispatch -> kv.assetsKv 'STATIC_ASSETS' { style { color dispatch } }
+  workers.platform.dispatch -> r2.assetsR2 'STATIC_ASSETS_R2' { style { color dispatch } }
+  workers.platform.dispatch -> workers.tenant.namespace 'DISPATCH' { style { color dispatch } }
+  workers.platform.dispatch -> queues.usage 'USAGE_QUEUE' { style { color dispatch } }
+  workers.platform.dispatch -> datasets.requests 'ANALYTICS' { style { color dispatch } }
+  workers.platform.dispatch -> datasets.logs 'LOGS' { style { color dispatch } }
+
+  // Tail bindings
+  workers.platform.tailWorker -> datasets.logs 'ANALYTICS' { style { color logs } }
+
+  // Downstream resources
+  pool -> postgres
+  gateway -> ai
+
+  // Tenant bindings
+  workers.tenant.namespace.app -> workers.platform.proxy '__VOID_PROXY' { style { color app } }
+  workers.tenant.namespace.app -> workers.tenant.sandbox '__VOID_SANDBOX' { style { color app } }
+  workers.tenant.namespace.app -> appResources 'bindings' { style { color app } }
+  workers.tenant.sandbox -> workers.platform.api '__VOID_SANDBOX_CONTROL' { style { color sandbox } }
+
+  // Durable Object bindings
+  objects.usageCounter -> kv.routing 'ROUTING'
+  objects.usageCounter -> pool 'HYPERDRIVE'
+  objects.usageCounter -> gateway 'AI usage query'
+  objects.cronScheduler -> queues.cron 'CRON_FIRES_QUEUE'
+  objects.cronScheduler -> kv.routing 'ROUTING'
+  objects.errorMonitor -> pool 'HYPERDRIVE'
+  objects.errorMonitor -> email 'EMAIL'
+  objects.sandboxCounter -> queues.usage 'USAGE_EVENTS_QUEUE'
+  objects.sandboxCounter -> kv.routing 'ROUTING'
+
+  // Tail consumers
+  workers.tenant.namespace.app -> workers.platform.tailWorker 'tail consumer' { style { color app } }
+  workers.platform.dispatch -> workers.platform.tailWorker 'tail consumer' { style { color dispatch } }
+
+  // Queue consumers
+  queues.usage -> workers.platform.api 'queue consumer'
+  queues.cron -> workers.platform.api 'queue consumer'
+}
+
+views {
+  style workers.platform.api { color api }
+  style workers.platform.dispatch { color dispatch }
+  style workers.platform.tailWorker { color logs }
+  style workers.platform.proxy { color proxy }
+  style workers.tenant.sandbox { color sandbox }
+  style workers.tenant.namespace.app { color app }
+
+  view index {
+    title 'Platform Architecture'
+    routing ortho
+    autoLayout LeftRight
+
+    include *
+
+    include workers.*
+
+    include workers.platform.*
+
+    include workers.tenant.*
+    include workers.tenant.namespace.*
+
+    autoLayout LeftRight
+  }
+
+  view appFocus of workers.tenant.namespace.app {
+    title 'App Worker'
+    routing ortho
+    autoLayout LeftRight
+
+    include workers.tenant.namespace.app with {
+      size large
+    }
+    include workers.tenant.namespace.app <-> *
+    include workers.tenant.namespace.app -> workers.platform.*
+    include workers.tenant.sandbox -> *
+  }
+
+  view apiFocus of workers.platform.api {
+    title 'API'
+    routing ortho
+    autoLayout LeftRight
+
+    include workers.platform.api with {
+      size large
+    }
+    include workers.platform.api <-> *
+    include workers.platform.api -> workers.tenant.namespace
+    include workers.platform.api -> objects.*
+    include workers.platform.api -> r2.*
+    include workers.platform.api -> queues.*
+    include workers.platform.api -> datasets.*
+    include workers.platform.api -> kv.*
+  }
+
+  view proxyFocus of workers.platform.proxy {
+    title 'Proxy'
+    routing ortho
+    autoLayout LeftRight
+
+    include workers.platform.proxy with {
+      size large
+    }
+    include workers.platform.proxy <-> *
+    include workers.tenant.namespace.app -> workers.platform.proxy
+    include workers.platform.proxy -> workers.tenant.namespace
+    include workers.platform.proxy -> kv.*
+    include workers.platform.proxy -> queues.*
+    include workers.platform.proxy -> datasets.*
+  }
+
+  view dispatchFocus of workers.platform.dispatch {
+    title 'Dispatch'
+    routing ortho
+    autoLayout LeftRight
+
+    include workers.platform.dispatch with {
+      size large
+    }
+    include workers.platform.dispatch <-> *
+    include workers.platform.dispatch -> workers.tenant.namespace
+    include workers.platform.dispatch -> kv.*
+    include workers.platform.dispatch -> r2.*
+    include workers.platform.dispatch -> queues.*
+    include workers.platform.dispatch -> datasets.*
+  }
+
+  view tailFocus of workers.platform.tailWorker {
+    title 'Tail'
+    routing ortho
+    autoLayout LeftRight
+
+    include workers.platform.tailWorker with {
+      size large
+    }
+    include workers.platform.tailWorker <-> *
+    include workers.platform.tailWorker -> datasets.*
+  }
+
+  view durableObjectsFocus of objects {
+    title 'Durable Objects'
+    routing ortho
+    autoLayout LeftRight
+
+    include objects
+    include objects.* with {
+      size large
+    }
+    include objects.* <-> *
+    include objects.* -> kv.*
+    include objects.* -> queues.*
+    include workers.platform.* -> objects.*
+  }
+}

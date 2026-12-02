@@ -102,6 +102,7 @@ layers:
     control: "#668aff"
     effect: "#958BFF"
     declare: "#D9E1FF"
+    access: "#c1c8e0"
     property: "#bfc5e9"
     primitive: "#94c0ef"
     text: "#e8efff"
