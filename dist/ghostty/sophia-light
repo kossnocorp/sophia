@@ -1,0 +1,28 @@
+background = #faf9fc
+foreground = #30253f
+
+split-divider-color = #d5cfdd
+
+cursor-color = #765c00
+cursor-text = #faf9fc
+
+selection-background = #ded9ec
+selection-foreground = #30253f
+
+palette = 0 = #302d36
+palette = 1 = #ae393e
+palette = 2 = #48634e
+palette = 3 = #78682b
+palette = 4 = #32648c
+palette = 5 = #75558d
+palette = 6 = #216c71
+palette = 7 = #d7d3df
+
+palette = 8 = #696575
+palette = 9 = #ac3055
+palette = 10 = #16704c
+palette = 11 = #866600
+palette = 12 = #3154ac
+palette = 13 = #703db3
+palette = 14 = #006e78
+palette = 15 = #f0edf5

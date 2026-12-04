@@ -1,4 +1,4 @@
-# Light Sophia theme.
+# Light Sophia syntax theme.
 #
 # This palette follows the semantic layers of Sophia Dark. Against a light
 # background, declarations use deeper inks and punctuation uses softer tints.
@@ -73,11 +73,6 @@
 slug: light
 name: Sophia Light
 type: light
-
-# Other workbench colors inherit VS Code's light defaults.
-colors:
-  editor.background: "#faf9fc"
-  editor.foreground: "#302a38"
 
 layers:
   runtime:

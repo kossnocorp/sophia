@@ -3,6 +3,7 @@ import { readdir, readFile, writeFile } from "fs/promises";
 import { minimatch } from "minimatch";
 import { relative, resolve } from "path";
 import * as yaml from "yaml";
+import { generateTerminalThemes, resolvePalette } from "./scripts/terminal-themes.mjs";
 
 const paths = ["src/**/*.yaml"];
 
@@ -30,16 +31,37 @@ if (watch) {
 }
 
 async function generate() {
-  const [themes, base, languages] = await Promise.all([
-    readYAMLs(resolve("src", "themes")),
+  const [variants, base, languages] = await Promise.all([
+    readThemes(resolve("src", "themes")),
     readYAML(resolve("src", "base.yaml")),
     readYAMLs(resolve("src", "languages")),
   ]);
 
   await Promise.all([
-    ...themes.map((theme) => generateTheme(theme, base, languages)),
-    generateBundle({ themes, base, languages }),
+    ...variants.map(({ theme }) => generateTheme(theme, base, languages)),
+    ...variants.map(({ theme, palette }) => generateTerminalThemes(theme.slug, palette)),
+    generateBundle({ themes: variants.map(({ theme }) => theme), base, languages }),
   ]);
+}
+
+async function readThemes(path) {
+  const entries = await readdir(path, { withFileTypes: true });
+  const names = entries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  return Promise.all(
+    names.map(async (name) => {
+      const [{ layers, ...metadata }, { workbench, ...ui }] = await Promise.all([
+        readYAML(resolve(path, name, "syntax.yaml")),
+        readYAML(resolve(path, name, "ui.yaml")),
+      ]);
+      return {
+        theme: { ...metadata, ...(workbench && { colors: workbench }), layers },
+        palette: resolvePalette(ui, layers, name),
+      };
+    }),
+  );
 }
 
 async function generateTheme(theme, base, languages) {

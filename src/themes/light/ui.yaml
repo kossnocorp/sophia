@@ -1,0 +1,31 @@
+# Use deeper inks on the light canvas, with the same syntax roles as Sophia Dark.
+background: &background "#faf9fc"
+foreground: runtime.declare
+divider: "#d5cfdd"
+cursor: "#765c00"
+cursorText: *background
+selectionBackground: "#ded9ec"
+selectionForeground: runtime.declare
+
+ansi:
+  black: "#302d36"
+  red: memory.control
+  green: types.base
+  yellow: macro.decorate
+  blue: data.primitive
+  magenta: "#75558d"
+  cyan: types.primitive
+  white: "#d7d3df"
+  bright_black: "#696575"
+  bright_red: memory.effect
+  bright_green: types.control
+  bright_yellow: macro.effect
+  bright_blue: data.control
+  bright_magenta: data.embed
+  bright_cyan: "#006e78"
+  bright_white: "#f0edf5"
+
+# Other workbench colors inherit VS Code's light defaults.
+workbench:
+  editor.background: *background
+  editor.foreground: "#302a38"

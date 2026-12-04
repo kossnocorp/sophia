@@ -6,3 +6,7 @@ node_modules/
 *~lock~*
 # Temp
 tmp/
+# Distribute generated terminal themes.
+/dist/*
+!/dist/ghostty/
+!/dist/zellij/
