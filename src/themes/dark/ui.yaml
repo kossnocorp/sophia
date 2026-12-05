@@ -1,14 +1,19 @@
 # Dotted values reference layer.group in syntax.yaml.
 background: &background "#010101"
 foreground: runtime.declare
+secondaryText: runtime.base
+mutedText: runtime.primitive
+subtleSurface: "#101014"
 divider: "#1f1f1f"
+strongDivider: &strongDivider "#44464a"
+orange: comments.control
 cursor: "#FFD900"
 cursorText: *background
 selectionBackground: "#626880"
 selectionForeground: "#c6d0f5"
 
 ansi:
-  black: "#44464a"
+  black: *strongDivider
   red: memory.control
   green: types.base
   yellow: macro.decorate

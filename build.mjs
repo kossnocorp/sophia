@@ -39,7 +39,7 @@ async function generate() {
 
   await Promise.all([
     ...variants.map(({ theme }) => generateTheme(theme, base, languages)),
-    ...variants.map(({ theme, palette }) => generateTerminalThemes(theme.slug, palette)),
+    generateTerminalThemes(variants),
     generateBundle({ themes: variants.map(({ theme }) => theme), base, languages }),
   ]);
 }

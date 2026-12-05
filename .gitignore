@@ -9,4 +9,5 @@ tmp/
 # Distribute generated terminal themes.
 /dist/*
 !/dist/ghostty/
+!/dist/herdr/
 !/dist/zellij/

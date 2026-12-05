@@ -1,7 +1,12 @@
 # Use deeper inks on the light canvas, with the same syntax roles as Sophia Dark.
 background: &background "#faf9fc"
 foreground: runtime.declare
+secondaryText: runtime.base
+mutedText: runtime.primitive
+subtleSurface: "#efedf3"
 divider: "#d5cfdd"
+strongDivider: "#b8b1c4"
+orange: comments.control
 cursor: "#765c00"
 cursorText: *background
 selectionBackground: "#ded9ec"

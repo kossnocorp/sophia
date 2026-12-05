@@ -6,6 +6,7 @@ const ansiNames = [...normal, ...normal.map((name) => `bright_${name}`)];
 const roles = [
   "background", "foreground", "divider", "cursor", "cursorText",
   "selectionBackground", "selectionForeground",
+  "secondaryText", "mutedText", "subtleSurface", "strongDivider", "orange",
 ];
 
 export function resolvePalette(ui, layers, variant) {
@@ -24,16 +25,56 @@ export function resolvePalette(ui, layers, variant) {
   };
 }
 
-export async function generateTerminalThemes(slug, palette) {
+export async function generateTerminalThemes(variants) {
   async function write(app, filename, content) {
     const dir = join("dist", app);
     await mkdir(dir, { recursive: true });
     await writeFile(join(dir, filename), content);
   }
-  await Promise.all([
+  const files = variants.flatMap(({ theme: { slug }, palette }) => [
     write("ghostty", `sophia-${slug}`, ghostty(palette)),
     write("zellij", `sophia-${slug}.kdl`, zellij(`sophia-${slug}`, palette)),
   ]);
+  const palettes = Object.fromEntries(variants.map(({ theme, palette }) => [theme.slug, palette]));
+  await Promise.all([...files, write("herdr", "sophia.toml", herdr(palettes))]);
+}
+
+function herdr({ dark, light }) {
+  function overrides(table, p) {
+    const colors = {
+      panel_bg: p.background,
+      sidebar_bg: p.background,
+      active_row_bg: p.divider,
+      selection_bg: p.selectionBackground,
+      surface_dim: p.subtleSurface,
+      surface0: p.divider,
+      surface1: p.strongDivider,
+      overlay0: p.ansi.bright_black,
+      overlay1: p.mutedText,
+      subtext0: p.secondaryText,
+      text: p.foreground,
+      accent: p.cursor,
+      mauve: p.ansi.magenta,
+      green: p.ansi.green,
+      yellow: p.ansi.yellow,
+      red: p.ansi.red,
+      blue: p.ansi.blue,
+      teal: p.ansi.cyan,
+      peach: p.orange,
+    };
+    return [`[${table}]`, ...Object.entries(colors).map(([key, hex]) => `${key} = "${hex}"`)];
+  }
+
+  return [
+    "# Sophia",
+    "[theme]",
+    "auto_switch = true",
+    "",
+    ...overrides("theme.custom", dark),
+    "",
+    ...overrides("theme.custom.light", light),
+    "",
+  ].join("\n");
 }
 
 function ghostty(p) {

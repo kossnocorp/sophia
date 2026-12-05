@@ -49,7 +49,26 @@ Other languages might work well, but I haven't tested them yet.
 
 ## Getting Started
 
-🚧 Work in progress, [follow me for updates](https://twitter.com/kossnocorp).
+**Ghostty:** Copy both files from [`dist/ghostty/`](dist/ghostty/) into your Ghostty config directory's `themes/` folder. In your Ghostty config, set:
+
+```ini
+theme = light:sophia-light,dark:sophia-dark
+```
+
+**Zellij:** Copy both `.kdl` files from [`dist/zellij/`](dist/zellij/) into your Zellij config directory's `themes/` folder (`zellij setup --check` shows its location). To follow the terminal's appearance on Zellij 0.46+, add this to `config.kdl`:
+
+```kdl
+theme_dark "sophia-dark"
+theme_light "sophia-light"
+```
+
+For a fixed theme, use `theme "sophia-dark"` or `theme "sophia-light"`.
+
+**Herdr TUI:** Merge the theme tables from [`dist/herdr/sophia.toml`](dist/herdr/sophia.toml) into `~/.config/herdr/config.toml`, replacing any existing theme tables. Sophia Dark is the default; Herdr switches to Sophia Light when the host terminal reports a light appearance. Run `herdr config check`, then choose **reload config** in Herdr’s global menu. See [Herdr’s theme configuration](https://herdr.dev/tui/docs/configuration/#theme) for how the overrides work.
+
+### Editing the palettes
+
+Each variant in [`src/themes/`](src/themes/) has a `syntax.yaml` for syntax layers and a `ui.yaml` for interface roles and the 16 ANSI colors. A UI color can be a quoted hex value or a syntax reference such as `data.primitive`. Run `pnpm build` to regenerate the VS Code, Ghostty, Herdr, and Zellij themes.
 
 ## Changelog
 
